@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — Account &amp; Data Deletion</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c26;
+      --border: #2a3142;
+      --text: #e8ecf4;
+      --muted: #9aa4b8;
+      --accent: #6c8cff;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --accent-soft: rgba(108, 140, 255, 0.14);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #3b5bdb;
+        --danger: #dc2626;
+        --danger-soft: rgba(220, 38, 38, 0.08);
+        --accent-soft: rgba(59, 91, 219, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.35rem; font-weight: 700; margin: 0; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin: 4px 0 0; }
+    .lang-switch { display: flex; gap: 8px; }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+    p, li { color: var(--text); font-size: 0.96rem; }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cta-box {
+      background: var(--danger-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .btn-delete {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--danger);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .btn-delete:hover { opacity: 0.92; text-decoration: none; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <div>
+        <h1 class="brand">Happy Birthday</h1>
+        <p class="meta" id="subtitle">Account &amp; Data Deletion • Developer: Arda Yılmaz</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <section id="content-en">
+      <p>You can permanently delete your <strong>Happy Birthday</strong> account and associated personal data at any time using either of the options below.</p>
+
+      <h2>Option 1: Delete Inside the App (Immediate)</h2>
+      <ol>
+        <li>Open the <strong>Happy Birthday</strong> app and sign in to your account.</li>
+        <li>Go to the <strong>Account</strong> tab.</li>
+        <li>Tap <strong>Delete Account</strong> and confirm the deletion prompt.</li>
+      </ol>
+
+      <h2>Option 2: Request Deletion via Web / Email</h2>
+      <p>If you have uninstalled the app or cannot sign in, send an account deletion request from the email address registered to your account:</p>
+      <div class="cta-box">
+        <div><strong>Support Email:</strong> arda_8773@outlook.com</div>
+        <div><strong>Include:</strong> Your registered email address and username (optional).</div>
+        <a class="btn-delete" href="mailto:arda_8773@outlook.com?subject=Happy%20Birthday%20-%20Account%20Deletion%20Request&body=Hello%2C%0A%0APlease%20permanently%20delete%20my%20Happy%20Birthday%20account%20and%20all%20associated%20personal%20data.%0A%0ARegistered%20Email%3A%20%0AUsername%20(optional)%3A%20">Request Account Deletion by Email</a>
+      </div>
+
+      <h2>What Data Is Deleted?</h2>
+      <ul>
+        <li>Your authentication credentials and Firebase user account (UID, email).</li>
+        <li>Your profile details, username, birth date, language/reminder settings, and FCM push tokens.</li>
+        <li>Your uploaded profile photo stored in Firebase Storage.</li>
+        <li>Your saved manual birthdays, private friend nicknames, wishlist / gift notes, friend connections, and in-app notifications.</li>
+        <li>Your personal message records associated with your account.</li>
+      </ul>
+
+      <h2>Partial Data Deletion (Without Deleting Your Account)</h2>
+      <p>You can also remove specific data directly inside the app at any time without deleting your account—such as removing your profile photo in the <strong>Account</strong> tab, deleting saved birthdays or gift ideas, removing friends, or hiding/deleting messages.</p>
+
+      <h2>Processing Time &amp; Retention</h2>
+      <p>In-app deletions take effect immediately. Email deletion requests are verified and completed within <strong>7 business days</strong>. Residual automated server logs or encrypted system backups, if any, are automatically purged in accordance with standard Google Firebase infrastructure retention cycles (typically within 30 days). No personal data is retained for marketing or commercial use after deletion.</p>
+    </section>
+
+    <!-- TURKISH -->
+    <section id="content-tr" class="hidden">
+      <p><strong>Happy Birthday</strong> hesabınızı ve hesabınızla ilişkili kişisel verilerinizi aşağıdaki iki yöntemden biriyle istediğiniz zaman kalıcı olarak silebilirsiniz.</p>
+
+      <h2>Seçenek 1: Uygulama İçinden Silme (Anında)</h2>
+      <ol>
+        <li><strong>Happy Birthday</strong> uygulamasını açın ve hesabınıza giriş yapın.</li>
+        <li><strong>Hesap (Account)</strong> sekmesine gidin.</li>
+        <li><strong>Hesabı Sil (Delete Account)</strong> seçeneğine dokunun ve onaylayın.</li>
+      </ol>
+
+      <h2>Seçenek 2: Web / E-posta ile Silme Talebi</h2>
+      <p>Uygulamayı sildiyseniz veya hesabınıza erişemiyorsanız, hesabınıza kayıtlı e-posta adresinizden aşağıdaki butonla silme talebi gönderebilirsiniz:</p>
+      <div class="cta-box">
+        <div><strong>Destek E-postası:</strong> arda_8773@outlook.com</div>
+        <div><strong>Eklemeniz gerekenler:</strong> Kayıtlı e-posta adresiniz ve (isteğe bağlı) kullanıcı adınız.</div>
+        <a class="btn-delete" href="mailto:arda_8773@outlook.com?subject=Happy%20Birthday%20-%20Hesap%20Silme%20Talebi&body=Merhaba%2C%0A%0AHappy%20Birthday%20hesab%C4%B1m%C4%B1n%20ve%20ili%C5%9Fkili%20t%C3%BCm%20ki%C5%9Fisel%20verilerimin%20kal%C4%B1c%C4%B1%20olarak%20silinmesini%20talep%20ediyorum.%0A%0AKay%C4%B1tl%C4%B1%20E-posta%3A%20%0AKullan%C4%B1c%C4%B1%20Ad%C4%B1%20(iste%C4%9Fe%20ba%C4%9Fl%C4%B1)%3A%20">E-posta ile Hesap Silme Talebi Gönder</a>
+      </div>
+
+      <h2>Hangi Veriler Silinir?</h2>
+      <ul>
+        <li>Kimlik doğrulama bilgileriniz ve Firebase kullanıcı hesabınız (UID, e-posta).</li>
+        <li>Profil bilgileriniz, kullanıcı adınız, doğum tarihiniz, dil/hatırlatma tercihleriniz ve FCM bildirim token'larınız.</li>
+        <li>Firebase Storage üzerinde barındırılan profil fotoğrafınız.</li>
+        <li>Manuel eklediğiniz doğum günleri, özel takma adlar, hediye listesi (Wishlist) notları, arkadaşlık bağlantıları ve uygulama içi bildirimleriniz.</li>
+        <li>Hesabınızla ilişkili mesaj kayıtlarınız.</li>
+      </ul>
+
+      <h2>Hesabı Silmeden Kısmi Veri Silme</h2>
+      <p>Hesabınızı silmeden de belirli verilerinizi uygulama içinden istediğiniz zaman kaldırabilirsiniz: <strong>Hesap</strong> ekranından profil fotoğrafınızı silebilir, doğum günü veya hediye notlarınızı kaldırabilir, arkadaş listenizden kişi çıkarabilir veya mesajlarınızı silebilirsiniz.</p>
+
+      <h2>İşlem Süresi ve Saklama</h2>
+      <p>Uygulama içi hesap silme işlemi anında gerçekleşir. E-posta ile gönderilen silme talepleri doğrulandıktan sonra en geç <strong>7 iş günü</strong> içinde tamamlanır. Otomatik sunucu günlükleri veya şifreli sistem yedekleri varsa Google Firebase'in standart altyapı döngüsü doğrultusunda (genellikle 30 gün içinde) otomatik olarak temizlenir; silme sonrasında hiçbir veri pazarlama veya ticari amaçla saklanmaz.</p>
+    </section>
+
+    <footer>
+      <span>Developer: Arda Yılmaz</span>
+      <a href="./index.html" id="footer-link">Privacy Policy</a>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      const isTr = lang === 'tr';
+      document.documentElement.lang = lang;
+      document.getElementById('content-en').classList.toggle('hidden', isTr);
+      document.getElementById('content-tr').classList.toggle('hidden', !isTr);
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      document.getElementById('subtitle').textContent = isTr
+        ? 'Hesap ve Veri Silme • Geliştirici: Arda Yılmaz'
+        : 'Account & Data Deletion • Developer: Arda Yılmaz';
+      document.getElementById('footer-link').textContent = isTr
+        ? 'Gizlilik Politikası'
+        : 'Privacy Policy';
+    }
+  </script>
+</body>
+</html>
